@@ -1,0 +1,811 @@
+<title>Brady Musianana — Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Design language: modern B2B "conseil stratégique" SaaS template — blue/ink/white,
+   bold geometric hero shapes, numbered process strip, dark expertise & contact bands.
+   Carries the real Brydge Group fil-rouge content through 5 "actes". */
+:root{
+  --blue:#2F5CFF;
+  --blue-deep:#1739C4;
+  --blue-soft:#EAF0FF;
+  --ink:#10131C;
+  --sub:#5B6075;
+  --bg:#F5F6FB;
+  --bg-2:#ECEFFA;
+  --card:#FFFFFF;
+  --line:#E4E7F2;
+  --navy:#0B0F1F;
+  --navy-2:#161D37;
+  --navy-line:#2A3254;
+  --font-display:"Inter",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:1140px;margin-inline:auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+.band{padding-block:88px}
+.band.tight{padding-block:56px}
+.accent{color:var(--blue)}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:var(--blue-soft);padding:.35rem .8rem;border-radius:999px}
+.eyebrow.on-dark{color:#BFD0FF;background:rgba(191,208,255,.12)}
+h2.title{font-size:clamp(2rem,5vw,3.1rem);margin-top:.6rem;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.lede{color:var(--sub);max-width:60ch;margin-top:1rem;font-size:1.03rem}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.85rem 1.5rem;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 14px 26px -12px rgba(47,92,255,.55)}
+.btn-primary:hover{background:var(--blue-deep)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-sm{padding:.6rem 1.1rem;font-size:.82rem}
+
+/* reveal-on-scroll */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(245,246,251,.0);border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+.nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 8px 24px -20px rgba(16,19,28,.3)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:rgba(255,255,255,.92)}
+.nav .wrap{display:flex;align-items:center;gap:1.3rem;padding-block:1rem;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav .brand{font-family:var(--font-display);font-weight:800;font-size:1rem;white-space:nowrap;flex:0 0 auto;display:flex;align-items:center;gap:.5rem;letter-spacing:-.01em}
+.nav .links{display:flex;gap:1.2rem;flex-wrap:nowrap;margin-inline:auto}
+.nav a.navlink{font-size:.82rem;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap}
+.nav a.navlink:hover{color:var(--blue)}
+.nav .btn{flex:0 0 auto}
+
+/* logo mark */
+.mark{color:var(--blue)}
+.mark.on-dark{color:#fff}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:calc(env(safe-area-inset-top,0px) + 56px);padding-bottom:0;background:linear-gradient(170deg,#E4ECFF 0%,#C9D8FF 60%,#B9CBFF 100%)}
+.hero-grid{display:grid;grid-template-columns:.6fr 1.4fr;gap:2rem;align-items:stretch}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero-copy{align-self:center}
+.hero-title{font-size:clamp(2.3rem,5.2vw,3.5rem);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin-top:.9rem}
+.hero-cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.4rem}
+.hero-badges{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1.6rem}
+.hero-badges .b{font-size:.82rem;color:var(--sub);font-weight:600;display:flex;align-items:center;gap:.45rem}
+.hero-badges .b svg{color:var(--blue);flex:0 0 auto}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:460px}
+.hero-visual::before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(ellipse at 58% 42%,rgba(47,92,255,.28),transparent 68%);z-index:0;pointer-events:none}
+.hero-portrait{position:relative;z-index:3;width:min(100%,780px);margin-bottom:0;line-height:0}
+.hero-portrait img{width:100%;display:block;filter:
+    drop-shadow(0 0 3px rgba(255,255,255,.95))
+    drop-shadow(0 0 16px rgba(255,255,255,.85))
+    drop-shadow(0 0 34px rgba(255,255,255,.55))}
+@media (max-width:900px){.hero-visual{min-height:0;padding-top:1.5rem}.hero-portrait{width:min(100%,520px)}}
+.shape{position:absolute;border-radius:50%}
+.shape-ring{width:clamp(220px,34vw,340px);height:clamp(220px,34vw,340px);top:4%;right:2%;z-index:1;color:var(--blue)}
+.shape-ring svg{width:100%;height:100%}
+.shape-cube{width:clamp(78px,11vw,118px);height:clamp(78px,11vw,118px);left:4%;bottom:10%;border-radius:22px;z-index:2;transform:rotate(18deg);
+  background:
+    radial-gradient(circle at 18% 20%,rgba(255,255,255,.16),transparent 40%),
+    repeating-radial-gradient(circle at 70% 60%, rgba(255,255,255,.05) 0 2px, transparent 2px 7px),
+    linear-gradient(135deg,#1b2136,#0a0d18);
+  box-shadow:0 24px 34px -18px rgba(10,13,24,.55), inset 0 1px 0 rgba(255,255,255,.08)}
+.shape-sphere{width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);right:6%;bottom:4%;z-index:2;
+  background:radial-gradient(circle at 32% 28%,#ffffff,#d7deee 38%,#9aa6c4 68%,#6b7498 100%);
+  box-shadow:0 20px 30px -16px rgba(16,19,28,.45)}
+.shape-dot{width:16px;height:16px;left:16%;top:18%;background:var(--blue);z-index:3;box-shadow:0 8px 16px -6px rgba(47,92,255,.6)}
+
+/* process strip (5 actes) */
+.process{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;position:relative}
+.process::before{content:"";position:absolute;top:21px;left:40px;right:40px;height:2px;background:var(--line);z-index:0}
+.p-step{position:relative;z-index:1;flex:1 1 0;text-align:center;padding-inline:.4rem;min-width:0}
+.p-num{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--font-display);font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;margin-inline:auto}
+.p-step h4{margin-top:.8rem;font-size:.92rem;font-weight:800}
+.p-step p{margin-top:.3rem;font-size:.78rem;color:var(--sub)}
+@media (max-width:760px){
+  .process{flex-wrap:wrap;row-gap:1.6rem}
+  .process::before{display:none}
+  .p-step{flex:1 1 42%}
+}
+
+/* dark expertise band */
+.dark{background:var(--navy);color:#EEF0F8}
+.dark .eyebrow.on-dark{}
+.dark .sub-c{color:#A9B0CC}
+.expert-row{display:flex;align-items:center;gap:1rem;background:var(--navy-2);border:1px solid var(--navy-line);border-radius:14px;padding:1.05rem 1.2rem;margin-top:.8rem}
+.expert-row .ico{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.expert-row .txt{flex:1 1 auto;min-width:0}
+.expert-row .txt b{font-size:.96rem;font-weight:800}
+.expert-row .txt span{display:block;font-size:.8rem;color:#A9B0CC;margin-top:.15rem}
+.expert-row .check{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.cta-banner{margin-top:1.4rem;background:var(--blue);border-radius:16px;padding:1.3rem 1.6rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cta-banner span{color:#fff;font-weight:800;font-size:1.02rem}
+.cta-banner .btn{background:#fff;color:var(--blue)}
+
+/* grids & cards */
+.grid{display:grid;gap:1.1rem}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+.cols-5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:860px){.cols-3,.cols-4,.cols-5{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cols-2,.cols-3,.cols-4,.cols-5{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem 1.4rem;min-width:0;transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 32px -20px rgba(16,19,28,.18)}
+.card h3{font-size:1.05rem;font-weight:800}
+.card p{margin-top:.5rem;color:var(--sub);font-size:.92rem}
+.card .num{font-family:var(--font-display);font-size:1.9rem;color:var(--blue);font-weight:800}
+.card .ico-chip{width:42px;height:42px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:.7rem}
+
+.deliv-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.deliv-card:hover{transform:translateY(-5px);box-shadow:0 20px 36px -20px rgba(16,19,28,.22)}
+.deliv-media{aspect-ratio:4/5;overflow:hidden;background:var(--navy)}
+.deliv-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.deliv-card:hover .deliv-media img{transform:scale(1.06)}
+.deliv-media.icon{display:flex;align-items:center;justify-content:center;color:#fff}
+.deliv-txt{padding:1rem 1.1rem 1.2rem}
+.deliv-txt b{font-size:.88rem;font-weight:800;letter-spacing:.01em}
+.deliv-txt p{margin-top:.3rem;font-size:.82rem;color:var(--sub)}
+
+.intro-photo{border-radius:18px;overflow:hidden;background:var(--navy)}
+.intro-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+
+.pill{display:inline-block;background:var(--blue-soft);color:var(--blue-deep);border-radius:999px;padding:.42rem .95rem;font-size:.78rem;font-weight:700;margin:.2rem .35rem .2rem 0}
+.pill.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.tag{display:inline-block;border-radius:999px;padding:.3rem .75rem;font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.tag-pilier{background:var(--blue);color:#fff}
+.tag-relais{background:var(--blue-soft);color:var(--blue-deep)}
+.tag-conv{background:var(--ink);color:#fff}
+.tag-non{background:#E4E7F2;color:var(--sub)}
+
+.section-head{margin-bottom:1.8rem}
+.act-num{font-family:var(--font-display);font-weight:800;font-size:clamp(3.2rem,8vw,5.4rem);line-height:1;color:var(--line);position:absolute;right:0;top:-.6rem;z-index:0;user-select:none}
+.act-wrap{position:relative}
+.callout{background:var(--navy);color:#EEF0F8;border-radius:16px;padding:1.3rem 1.5rem;margin-top:1.4rem}
+.callout .eyebrow{color:#BFD0FF;background:rgba(191,208,255,.12)}
+.callout h3{color:#fff}
+.callout p{color:#C4CAE4;margin-top:.5rem}
+
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--navy);color:#EEF0F8;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
+tbody tr:nth-child(even){background:var(--bg-2)}
+tbody tr:last-child td{border-bottom:none}
+
+.swot{border-top:4px solid var(--blue)}
+.swot.weak{border-top-color:var(--ink)}
+.swot.opp{border-top-color:var(--blue)}
+.swot.threat{border-top-color:var(--sub)}
+.swot h3{font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.swot ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--sub);font-size:.88rem}
+.swot li+li{margin-top:.35rem}
+
+.usp{background:var(--navy);color:#fff;border-radius:16px;padding:1.2rem 1.5rem;display:flex;gap:1rem;align-items:center;margin-top:1.1rem;font-weight:700}
+.usp .tag{background:var(--blue);color:#fff;flex:0 0 auto}
+
+.timeline-row{display:grid;grid-template-columns:110px 1fr;gap:1rem;align-items:start;padding:.6rem 0}
+.timeline-row+.timeline-row{border-top:1px dashed var(--line)}
+.t-badge{background:var(--blue);color:#fff;border-radius:999px;padding:.3rem .7rem;font-size:.75rem;font-weight:800;white-space:nowrap;text-align:center}
+.timeline-row h4{font-size:.98rem;font-weight:800}
+.timeline-row p{color:var(--sub);font-size:.88rem;margin-top:.2rem}
+
+.media-frame{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.media-frame img,.media-frame video{border-radius:10px}
+.caption{font-size:.78rem;color:var(--sub);margin-top:.6rem;text-align:center}
+
+.case-tagrow{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.case-tag{display:flex;align-items:center;gap:.35rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.3rem .7rem .3rem .5rem;font-size:.74rem;font-weight:700;color:var(--ink)}
+.case-tag .dot{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-size:.65rem}
+.case-media{border-radius:16px;overflow:hidden;position:relative;aspect-ratio:4/5;background:var(--navy)}
+.case-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.case-media:hover img{transform:scale(1.07)}
+.case-media .label{position:absolute;left:.6rem;bottom:.6rem;background:rgba(16,19,28,.78);color:#fff;font-size:.72rem;font-weight:800;padding:.3rem .65rem;border-radius:999px;letter-spacing:.02em}
+
+.threeE{display:grid;grid-template-columns:140px 1fr;gap:.9rem 1.1rem}
+.threeE .e{background:var(--blue);color:#fff;border-radius:10px;padding:.55rem .8rem;font-weight:800;font-size:.85rem;align-self:start;text-align:center}
+.threeE p{color:var(--sub);font-size:.9rem}
+@media (max-width:560px){.threeE{grid-template-columns:1fr}}
+
+footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
+
+.quote-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:1.4rem 1.6rem;display:flex;flex-direction:column;justify-content:center;height:100%}
+.quote-card p{font-style:italic;color:var(--ink);font-size:1.02rem;margin-top:.6rem;line-height:1.55}
+.copy-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem}
+.copy-card h4{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.copy-card .script p{margin-top:.6rem;font-size:.95rem}
+.copy-card .script p:first-child{margin-top:.8rem}
+.hashtags{margin-top:.8rem;color:var(--sub);font-size:.85rem}
+
+.stat-strip{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.stat{flex:1 1 180px;padding:1.4rem 1.3rem;border-left:1px solid var(--line)}
+.stat:first-child{border-left:none}
+.stat .n{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:800;color:var(--blue)}
+.stat .l{font-size:.82rem;color:var(--sub);margin-top:.3rem}
+
+#comprendre,#creer,#engager{background:var(--bg)}
+#decider,#mesurer{background:var(--bg-2)}
+
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;margin-top:1.8rem;align-items:start}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.contact-info p{color:#C4CAE4;font-size:1rem}
+.contact-info p+p{margin-top:.6rem}
+.contact-info .btn-primary{margin-top:1.3rem}
+</style>
+
+<header class="nav" id="siteNav">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="mark" width="26" height="16" viewBox="0 0 60 34" aria-hidden="true"><circle cx="20" cy="17" r="14.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="17" r="14.5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+      Brady Musianana
+    </div>
+    <nav class="links">
+      <a class="navlink" href="#qui-je-suis">Qui je suis</a>
+      <a class="navlink" href="#comprendre">Comprendre</a>
+      <a class="navlink" href="#decider">Décider</a>
+      <a class="navlink" href="#creer">Créer</a>
+      <a class="navlink" href="#engager">Engager</a>
+      <a class="navlink" href="#mesurer">Mesurer</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal hero-copy">
+      <div class="eyebrow">Portfolio · Community management</div>
+      <p class="lede" style="margin-top:1.3rem;font-size:1.12rem">Étude de cas réelle pour Brydge Group (brydge-group.com) : audit, SWOT, persona, visuel et vidéo de lancement, copywriting AIDA, script de réponses 3E — et le bilan des retours reçus.</p>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="shape shape-ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="22" stroke-dasharray="330 220" stroke-linecap="round" transform="rotate(-100 100 100)"/></svg>
+      </div>
+      <div class="shape shape-sphere" aria-hidden="true"></div>
+      <div class="shape shape-dot" aria-hidden="true"></div>
+      <div class="hero-portrait"><img src="assets/portrait.png" alt="Portrait de Brady Musianana"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal" id="qui-je-suis">
+  <div class="wrap">
+    <div class="eyebrow">Prologue</div>
+    <h2 class="title">Hi, je suis Brady !</h2>
+    <div class="grid cols-2" style="margin-top:1.4rem;align-items:start">
+      <div class="intro-photo"><img src="assets/portrait_formal.jpg" alt="Brady Musianana"></div>
+      <div>
+        <p style="font-size:1.05rem"><strong>Community manager et créateur de contenus</strong>, passionné par l'idée qu'une bonne stratégie se construit toujours à partir d'un audit réel — jamais l'inverse.</p>
+        <p style="margin-top:.9rem;color:var(--sub)">Je me spécialise dans les lancements de marque : structurer une présence éparpillée, créer des visuels et vidéos qui s'arrêtent sur le défilement, et rédiger des textes pensés pour l'action.</p>
+        <div style="margin-top:1.1rem">
+          <span class="pill">Audit &amp; stratégie</span><span class="pill">SWOT &amp; persona</span><span class="pill">Design visuel</span><span class="pill">Vidéo courte</span><span class="pill">Copywriting AIDA</span><span class="pill">Gestion de crise</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1.1rem">
+      <div class="grid cols-2">
+        <div>
+          <h4 style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)">Mes outils</h4>
+          <p style="margin-top:.5rem;color:var(--ink)">Canva · CapCut · Meta Business Suite · TikTok Studio · WhatsApp Business · [autre outil à ajouter]</p>
+        </div>
+        <div>
+          <h4 style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)">Ce que je cherche</h4>
+          <p style="margin-top:.5rem;color:var(--ink)">[Un poste de community manager, ou des missions freelance pour des marques tech / formation / impact]</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;max-width:640px;margin-inline:auto">
+      <div class="eyebrow">Notre fil rouge</div>
+      <h2 class="title">Cinq actes, une seule campagne</h2>
+      <p class="lede" style="margin-inline:auto">Chaque étape du lancement de Brydge Group répond à la précédente — de la compréhension du terrain à la mesure des résultats.</p>
+    </div>
+    <div class="process" style="margin-top:2.4rem">
+      <a class="p-step" href="#comprendre" style="text-decoration:none;color:inherit"><div class="p-num">01</div><h4>Comprendre</h4><p>Le brief &amp; l'audit</p></a>
+      <a class="p-step" href="#decider" style="text-decoration:none;color:inherit"><div class="p-num">02</div><h4>Décider</h4><p>Canaux &amp; priorités</p></a>
+      <a class="p-step" href="#creer" style="text-decoration:none;color:inherit"><div class="p-num">03</div><h4>Créer</h4><p>Visuel &amp; vidéo</p></a>
+      <a class="p-step" href="#engager" style="text-decoration:none;color:inherit"><div class="p-num">04</div><h4>Engager</h4><p>Copy &amp; réponses</p></a>
+      <a class="p-step" href="#mesurer" style="text-decoration:none;color:inherit"><div class="p-num">05</div><h4>Mesurer</h4><p>Indicateurs &amp; bilan</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="eyebrow">Mes livrables</div>
+    <h2 class="title" style="font-size:clamp(1.7rem,3.8vw,2.3rem);margin-top:.6rem">Étude de cas Brydge Group</h2>
+    <p class="lede">Cinq livrables, un seul fil rouge : chacun répond à une étape précise du lancement.</p>
+    <div class="grid cols-5" style="margin-top:1.8rem">
+      <div class="deliv-card">
+        <div class="deliv-media icon" style="background:var(--navy)">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6"/><line x1="15" y1="15" x2="20" y2="20"/><path d="M7 10.5h7M10.5 7v7" stroke-width="1.3"/></svg>
+        </div>
+        <div class="deliv-txt"><b>Audit &amp; stratégie</b><p>SWOT, persona et choix de canaux.</p></div>
+      </div>
+      <div class="deliv-card">
+        <div class="deliv-media"><img src="assets/static_visual.png" alt="Visuel de lancement" loading="lazy"></div>
+        <div class="deliv-txt"><b>Visuel de lancement</b><p>Le post qui annonce le site.</p></div>
+      </div>
+      <div class="deliv-card">
+        <div class="deliv-media"><img src="assets/reel_poster.jpg" alt="Vidéo Reel" loading="lazy"></div>
+        <div class="deliv-txt"><b>Vidéo Reel</b><p>18,8 s, verticale, 9:16.</p></div>
+      </div>
+      <div class="deliv-card">
+        <div class="deliv-media icon" style="background:var(--blue)">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v12H9l-4 4V4z"/></svg>
+        </div>
+        <div class="deliv-txt"><b>Textes AIDA</b><p>Une accroche par format.</p></div>
+      </div>
+      <div class="deliv-card">
+        <div class="deliv-media icon" style="background:var(--ink)">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4" stroke-width="1.5"/></svg>
+        </div>
+        <div class="deliv-txt"><b>Réponses &amp; crise</b><p>FAQ et règle des 3E.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark band tight reveal">
+  <div class="wrap">
+    <div class="eyebrow on-dark">Boîte à outils</div>
+    <h2 class="title" style="color:#fff;font-size:clamp(1.6rem,3.6vw,2.2rem)">Outils et méthodes que j'ai appliqués</h2>
+    <p class="lede sub-c">Pas d'improvisation : chaque étape suit un cadre précis, vu en cours et mis en pratique sur un vrai lancement.</p>
+    <div class="grid cols-2" style="margin-top:1.6rem">
+      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><span class="txt"><b>Canva</b><span>Création des visuels de marque</span></span><span class="check">✓</span></div>
+      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span class="txt"><b>CapCut</b><span>Montage de la vidéo Reel</span></span><span class="check">✓</span></div>
+      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span class="txt"><b>Méthode AIDA</b><span>Structure des deux légendes</span></span><span class="check">✓</span></div>
+      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg></span><span class="txt"><b>Règle des 3E</b><span>Protocole de réponse aux crises</span></span><span class="check">✓</span></div>
+      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg></span><span class="txt"><b>Meta Business Suite</b><span>Publication et suivi des indicateurs</span></span><span class="check">✓</span></div>
+      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="txt"><b>Audit concurrentiel</b><span>SWOT et analyse de 4 comptes</span></span><span class="check">✓</span></div>
+    </div>
+    <div class="cta-banner">
+      <span>Voir le site réel né de cette étude de cas</span>
+      <a class="btn btn-sm" href="https://brydge-group.com" target="_blank" rel="noopener">brydge-group.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACTE 1 — COMPRENDRE -->
+<section id="comprendre" class="band reveal">
+  <div class="wrap act-wrap">
+    <span class="act-num">01</span>
+    <div class="section-head">
+      <div class="eyebrow">Acte 1 · Comprendre</div>
+      <h2 class="title">Le brief : Brydge Group</h2>
+    </div>
+    <div class="grid cols-2" style="align-items:start">
+      <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td style="font-weight:800;white-space:nowrap">Contexte</td><td>Groupe réel qui réunit trois pôles complémentaires et vient de lancer son nouveau site, brydge-group.com.</td></tr>
+            <tr><td style="font-weight:800;white-space:nowrap">Activité</td><td>Estudech (formation en cybersécurité et IA), Sicare (expertise cyber et ESN), FactoryD (incubateur de projets).</td></tr>
+            <tr><td style="font-weight:800;white-space:nowrap">Cible</td><td>Étudiants en réorientation vers la cyber/IA, et dirigeants de PME en recherche d'un prestataire cyber réactif.</td></tr>
+            <tr><td style="font-weight:800;white-space:nowrap">Objectifs</td><td>Coordonner les 4 comptes du groupe, lancer Instagram comme canal relais, faire pointer toutes les bios vers le nouveau site.</td></tr>
+            <tr><td style="font-weight:800;white-space:nowrap">Équipe</td><td>Petites équipes par pôle (1 à 10 personnes selon l'entité).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <div class="eyebrow">Ma mission</div>
+        <h3 style="margin-top:.4rem;font-size:1.3rem">Faire de Brydge Group l'écosystème que les étudiants et les PME reconnaissent au premier coup d'œil : relié, cohérent, crédible.</h3>
+        <p>Marque réelle (brydge-group.com). Audit complet, sources datées et publiques au 26/11/2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Acte 1 · Comprendre</div>
+      <h2 class="title">L'audit : ce que révèlent les comptes</h2>
+    </div>
+    <div class="grid cols-2" style="align-items:start">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Entité</th><th>LinkedIn</th><th>Instagram</th><th>Facebook</th></tr></thead>
+          <tbody>
+            <tr><td>Brydge Group</td><td>473 ab. · sporadique</td><td>—</td><td>—</td></tr>
+            <tr><td>Estudech</td><td>731 ab. · quasi quotidien</td><td>46 ab. · irrégulier</td><td>76 ab.</td></tr>
+            <tr><td>Sicare</td><td>860 ab. · ~1 publ./sem.</td><td>—</td><td>—</td></tr>
+            <tr><td>FactoryD</td><td>452 ab. · ~1 publ./2 sem.</td><td>—</td><td>2 ab.</td></tr>
+          </tbody>
+        </table>
+        <p class="lede" style="padding:.9rem .9rem 1rem">Un canal absent est lui-même un constat : ni Sicare ni Brydge Group n'ont Instagram ou Facebook, et aucune entité n'a de TikTok.</p>
+      </div>
+      <div class="grid" style="gap:.9rem">
+        <div class="card"><h3>Cohérence visuelle</h3><p>Le logo (nœud à trois boucles) est identique d'une entité à l'autre, mais la signature textuelle ne l'est pas : au moins huit formulations différentes de la mission du groupe coexistent.</p></div>
+        <div class="card"><h3>Qualité de l'engagement</h3><p>Meilleures publications : l'annonce du capital social de Brydge Group (82 interactions, ≈ 17,3 % des abonnés) et la certification d'un consultant Sicare (78 interactions, ≈ 9,1 %).</p></div>
+        <div class="card"><h3>Informations pratiques</h3><p>Aucune bio ne pointe encore vers le nouveau site ; les liens Estudech et FactoryD renvoient eux aussi vers des pages en construction.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Acte 1 · Comprendre</div>
+      <h2 class="title">La SWOT et la promesse de la marque</h2>
+    </div>
+    <div class="grid cols-2">
+      <div class="card swot"><h3>Forces</h3><ul>
+        <li>Offre complète et intégrée : formation, expertise, incubation.</li>
+        <li>Crédibilité technique de Sicare déjà démontrée (NIS2, ISO, GRC).</li>
+        <li>2 516 abonnés LinkedIn cumulés, sans publicité.</li>
+      </ul></div>
+      <div class="card swot weak"><h3>Faiblesses</h3><ul>
+        <li>Groupe encore peu connu face à des écoles installées (Guardia : 15× plus d'abonnés qu'Estudech).</li>
+        <li>4 pages LinkedIn qui ne se relaient pas entre elles.</li>
+        <li>Petites équipes : impossible d'animer plus de 2 canaux sérieusement.</li>
+      </ul></div>
+      <div class="card swot opp"><h3>Opportunités</h3><ul>
+        <li>Forte demande de compétences cyber et IA en France.</li>
+        <li>Lancement du nouveau site : moment pour une campagne coordonnée.</li>
+        <li>Mois européen de la cybersécurité : fenêtre de visibilité annuelle.</li>
+      </ul></div>
+      <div class="card swot threat"><h3>Menaces</h3><ul>
+        <li>Écoles concurrentes installées (Guardia, École 2600), audience nettement supérieure.</li>
+        <li>Exigence de confiance élevée du secteur : une entité quasi silencieuse nuit à la crédibilité.</li>
+        <li>Dépendance à une seule personne visible sur l'ensemble des comptes.</li>
+      </ul></div>
+    </div>
+    <div class="usp"><span class="tag">USP</span><span>« Le seul écosystème français qui relie une école de cybersécurité et d'IA, une ESN opérationnelle et un incubateur — sans jamais changer d'interlocuteur. »</span></div>
+  </div>
+</section>
+
+<section class="band reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Acte 1 · Comprendre</div>
+      <h2 class="title">Persona principal : Lina, 19 ans</h2>
+    </div>
+    <div class="grid cols-2" style="align-items:start">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="aspect-ratio:3/4;overflow:hidden;background:var(--bg-2)">
+          <img src="assets/persona_lina.png" alt="Lina, 19 ans, persona principal" style="width:100%;height:100%;object-fit:cover;display:block">
+        </div>
+        <div style="padding:1.2rem 1.3rem">
+          <p><strong>Étudiante en réorientation</strong>, Bac général ou Bac+1, vit à Paris.</p>
+          <p style="margin-top:.6rem">Connectée sur Instagram et TikTok au quotidien ; consulte LinkedIn pour chercher une école, le soir et le week-end.</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <div class="card"><h3 style="font-size:.95rem">Motivations</h3><p>Un métier d'avenir (cyber, IA), financer ses études par l'alternance, un salaire correct à la sortie.</p></div>
+        <div class="card"><h3 style="font-size:.95rem">Freins</h3><p>Le coût, la crédibilité d'une école encore jeune, son niveau en informatique.</p></div>
+        <div class="card" style="grid-column:1/-1"><h3 style="font-size:.95rem">Ce qui la convaincrait</h3><p>Des témoignages d'anciens étudiants, des débouchés concrets, la preuve de missions réelles via Sicare.</p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1.1rem;padding:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:stretch">
+      <div style="flex:0 0 240px;min-height:260px;background:var(--blue);display:flex;align-items:flex-end;justify-content:center;padding-top:1rem">
+        <img src="assets/persona_karim.webp" alt="Karim, 41 ans, persona secondaire" style="width:100%;height:100%;object-fit:contain;display:block">
+      </div>
+      <div style="flex:1 1 260px;padding:1.5rem 1.6rem;display:flex;align-items:center">
+        <p class="lede" style="margin:0;max-width:none"><strong style="color:var(--ink)">Persona secondaire :</strong> Karim, 41 ans, dirigeant de PME — cherche un prestataire cyber réactif et sans jargon, consulte uniquement LinkedIn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTE 2 — DÉCIDER -->
+<section id="decider" class="band reveal">
+  <div class="wrap act-wrap">
+    <span class="act-num">02</span>
+    <div class="section-head">
+      <div class="eyebrow">Acte 2 · Décider</div>
+      <h2 class="title">Les canaux : un pilier, des relais</h2>
+    </div>
+    <div class="grid cols-4">
+      <div class="card"><span class="tag tag-pilier">Pilier</span><h3 style="margin-top:.5rem">LinkedIn</h3><p>Touche 71,2 % des Français de 18 ans et plus : le canal naturel pour valoriser l'expertise de Sicare et relier enfin les 4 pages entre elles.</p></div>
+      <div class="card"><span class="tag tag-relais">Relais</span><h3 style="margin-top:.5rem">Instagram</h3><p>Cohérent avec le persona étudiant : vie de l'école, témoignages, Reels pédagogiques pour remplacer les visuels existants.</p></div>
+      <div class="card"><span class="tag tag-conv">À écarter pour l'instant</span><h3 style="margin-top:.5rem">TikTok, Facebook, X</h3><p>La taille des équipes ne permet pas de les animer sérieusement en parallèle — déjà illustré par la chaîne YouTube abandonnée.</p></div>
+      <div class="card"><span class="tag tag-non">Constat</span><h3 style="margin-top:.5rem">Syndrome de la pieuvre</h3><p>Mieux vaut 2 canaux tenus que 5 canaux dormants : c'est l'état actuel de FactoryD.</p></div>
+    </div>
+    <div class="eyebrow" style="margin-top:2rem">Objectifs à 3 mois</div>
+    <div class="grid cols-3" style="margin-top:.8rem">
+      <div class="card"><div class="num">100%</div><p style="color:var(--ink)">des publications des 3 pôles relayées sous 48 h sur la page Brydge Group</p></div>
+      <div class="card"><div class="num">4</div><p style="color:var(--ink)">Reels réels publiés sur Instagram par mois (1 par semaine)</p></div>
+      <div class="card"><div class="num">100%</div><p style="color:var(--ink)">des bios à jour, pointant vers brydge-group.com avec des liens suivis</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Acte 2 · Décider</div>
+      <h2 class="title">Les 3 actions prioritaires</h2>
+    </div>
+    <div class="grid cols-3">
+      <div class="card"><div class="num">1</div><h3>Calendrier éditorial commun</h3><p>Relais systématique des publications des 3 pôles sur la page Brydge Group.<br><strong style="color:var(--ink)">Échéance :</strong> dès le lancement du site.</p></div>
+      <div class="card"><div class="num">2</div><h3>1 Reel réel par semaine</h3><p>Coulisses d'atelier, pédagogie courte, pour remplacer les visuels génériques actuels.<br><strong style="color:var(--ink)">Échéance :</strong> sous 1 mois.</p></div>
+      <div class="card"><div class="num">3</div><h3>Bios vers le nouveau site</h3><p>Toutes les bios pointent vers brydge-group.com, avec des liens UTM suivis.<br><strong style="color:var(--ink)">Échéance :</strong> semaine 1 du lancement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTE 3 — CRÉER (étude de cas) -->
+<section id="creer" class="band reveal">
+  <div class="wrap act-wrap">
+    <span class="act-num">03</span>
+    <div class="section-head">
+      <div class="eyebrow">Acte 3 · Créer</div>
+      <h2 class="title" style="font-size:clamp(2rem,5.6vw,3.4rem)">Étude de cas</h2>
+      <p class="lede">Le lancement de brydge-group.com, habillé pour arrêter le défilement.</p>
+    </div>
+    <div class="grid cols-2" style="align-items:start;margin-top:1rem">
+      <div class="card">
+        <h4 style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)">Le mandat</h4>
+        <p style="margin-top:.5rem;color:var(--ink)">Conception d'une campagne de lancement pour Brydge Group : <strong>un visuel statique</strong> et <strong>une vidéo verticale</strong>, deux formats pensés pour pousser vers le nouveau site.</p>
+        <div class="case-tagrow">
+          <span class="case-tag"><span class="dot">▣</span>Visuel</span>
+          <span class="case-tag"><span class="dot">▶</span>Reel</span>
+          <span class="case-tag"><span class="dot">⬚</span>9:16</span>
+          <span class="case-tag"><span class="dot">⬚</span>1080×1440</span>
+        </div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)">Approche créative</h4>
+        <p style="margin-top:.5rem;color:var(--ink)">Hiérarchie claire — accroche typographique, preuve (mockups du site), action — et une diagonale de couleurs reprenant la charte du logo (indigo, violet, bleu).</p>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:2.6rem">01 · Le visuel de lancement</div>
+    <div class="grid cols-2" style="margin-top:1rem;align-items:start">
+      <div class="media-frame">
+        <img src="assets/static_visual.png" alt="Visuel de lancement" loading="lazy">
+        <div class="caption">Visuel de lancement · post statique · 1080 × 1440 px</div>
+      </div>
+      <div class="table-wrap">
+        <table><tbody>
+          <tr><td style="font-weight:800;white-space:nowrap">Hiérarchie</td><td>L'accroche typographique d'abord, la preuve ensuite, le bouton d'action en dernier ; le logo reste discret en haut.</td></tr>
+          <tr><td style="font-weight:800;white-space:nowrap">Composition</td><td>Texte sur le tiers gauche, mockups du site en diagonale sur la droite, un bandeau d'action en bas qui reprend l'URL en clair.</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:2.6rem">02 · La vidéo Reel · 18,8 s</div>
+    <div class="grid cols-2" style="margin-top:1rem;align-items:start">
+      <div class="media-frame">
+        <video controls preload="metadata" poster="assets/reel_poster.jpg" src="assets/reel.mp4"></video>
+        <div class="caption">Reel de lancement · 9:16 · 1080 × 1920 px · 18,8 s</div>
+      </div>
+      <div class="card">
+        <h4 style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)">Déroulé</h4>
+        <div style="display:flex;gap:.9rem;align-items:center;margin-top:.9rem;padding-bottom:.9rem;border-bottom:1px dashed var(--line)">
+          <div style="width:50px;height:68px;border-radius:9px;overflow:hidden;flex:0 0 auto"><img src="assets/reel_poster.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div><span class="t-badge">0–3 s</span><p style="margin-top:.4rem;font-size:.88rem;color:var(--ink)">Ouverture qui capte l'attention avant de présenter la marque.</p></div>
+        </div>
+        <div style="display:flex;gap:.9rem;align-items:center;padding-block:.9rem;border-bottom:1px dashed var(--line)">
+          <div style="width:50px;height:68px;border-radius:9px;overflow:hidden;flex:0 0 auto"><img src="assets/frame_poles.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div><span class="t-badge">3–9 s</span><p style="margin-top:.4rem;font-size:.88rem;color:var(--ink)">Présentation des trois pôles : Estudech, Sicare, Factoryd.</p></div>
+        </div>
+        <div style="display:flex;gap:.9rem;align-items:center;padding-top:.9rem">
+          <div style="width:50px;height:68px;border-radius:9px;overflow:hidden;flex:0 0 auto"><img src="assets/frame_cta.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div><span class="t-badge">14–18,8 s</span><p style="margin-top:.4rem;font-size:.88rem;color:var(--ink)">Appel à l'action : direction brydge-group.com.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTE 4 — ENGAGER -->
+<section id="engager" class="band reveal">
+  <div class="wrap act-wrap">
+    <span class="act-num">04</span>
+    <div class="section-head">
+      <div class="eyebrow">Acte 4 · Engager</div>
+      <h2 class="title">Les contenus écrits : une légende AIDA</h2>
+    </div>
+    <div class="grid cols-2" style="align-items:start">
+      <div class="copy-card">
+        <h4>Légende Facebook / Instagram · visuel statique</h4>
+        <div class="script">
+          <p>Et si vous n'aviez plus jamais à recommencer vos recherches à chaque étape de votre projet ?</p>
+          <p>Brydge Group est officiellement en ligne. Trois pôles, une seule ambition : Estudech pour apprendre, Sicare pour être accompagné, Factoryd pour innover.</p>
+          <p>Ce qui vous permet de trouver, au même endroit, la formation, l'accompagnement et l'innovation nécessaires à votre projet.</p>
+          <p style="font-weight:800;color:var(--blue)">👉 Découvrez dès aujourd'hui les trois pôles de Brydge Group sur brydge-group.com, pour donner enfin à votre projet le cadre qu'il mérite.</p>
+        </div>
+        <div class="hashtags">#BrydgeGroup #Formation #Expertise #Innovation</div>
+      </div>
+      <div class="copy-card">
+        <h4>Légende Reel · TikTok / Instagram Reels</h4>
+        <div class="script">
+          <p>Le détail que personne ne vous dit : tout est déjà réuni.</p>
+          <p>Formation, expertise et innovation, au même endroit. Estudech. Sicare. Factoryd.</p>
+          <p>Ce qui vous permet d'avancer, du premier projet à sa réussite, sans jamais changer d'interlocuteur.</p>
+          <p style="font-weight:800;color:var(--blue)">👉 Rendez-vous dès maintenant sur brydge-group.com pour le découvrir.</p>
+        </div>
+        <div class="hashtags">#BrydgeGroup #Innovation #ÀDécouvrir</div>
+      </div>
+    </div>
+    <div class="grid cols-2" style="margin-top:1.1rem">
+      <div class="card"><h3 style="font-size:.95rem">Accroche · la question</h3><p>Engage le lecteur sur sa propre frustration — la dispersion des recherches à chaque étape d'un projet — avant même de nommer la marque.</p></div>
+      <div class="card"><h3 style="font-size:.95rem">Accroche · le secret</h3><p>Rythme plus sec et saccadé pour coller au tempo d'une vidéo courte, et piquer la curiosité dès la première seconde.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Acte 4 · Engager</div>
+      <h2 class="title">Répondre à la communauté</h2>
+    </div>
+    <div class="grid cols-2" style="align-items:start">
+      <div>
+        <div class="eyebrow" style="color:var(--ink);background:var(--bg-2);font-weight:800;text-transform:none;letter-spacing:0;font-size:.85rem">FAQ express · réponses enregistrées</div>
+        <div class="card" style="margin-top:.8rem"><h3 style="font-size:.9rem">« C'est quoi Brydge Group exactement ? »</h3><p>« Brydge Group réunit trois pôles complémentaires sous un même nom : Estudech (formation), Sicare (expertise et accompagnement) et Factoryd (innovation). Tous les détails sont sur brydge-group.com ! »</p></div>
+        <div class="card" style="margin-top:.8rem"><h3 style="font-size:.9rem">« Comment vous contacter pour démarrer ? »</h3><p>« Avec plaisir ! Écrivez-nous en message privé avec votre besoin en quelques mots, nous revenons vers vous rapidement. »</p></div>
+      </div>
+      <div>
+        <div class="eyebrow" style="color:var(--ink);background:var(--bg-2);font-weight:800;text-transform:none;letter-spacing:0;font-size:.85rem">Commentaire négatif · la règle des 3E</div>
+        <div class="card" style="margin-top:.8rem;font-style:italic;color:var(--sub)">« Je n'ai jamais eu de retour après ma demande de contact... »</div>
+        <div class="threeE" style="margin-top:1rem">
+          <span class="e">Empathie</span><p>Bonjour, merci de nous faire part de votre ressenti — ce n'est clairement pas l'expérience que nous souhaitons vous faire vivre.</p>
+          <span class="e">Explication</span><p>Votre message vient d'être transmis à l'équipe concernée : nos délais de réponse habituels sont de 24 h ouvrées, et nous vérifions dès maintenant ce qui a pu se passer.</p>
+          <span class="e">Échappatoire</span><p>Pouvez-vous nous écrire en message privé avec plus de détails ? Nous regarderons votre situation avec attention dès réception.</p>
+        </div>
+        <p class="lede" style="margin-top:.9rem"><strong style="color:var(--ink)">Bascule en MP :</strong> une seule réponse publique, courtoise et sans promesse de résultat, puis le litige se règle en privé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTE 5 — MESURER -->
+<section id="mesurer" class="band reveal">
+  <div class="wrap act-wrap">
+    <span class="act-num">05</span>
+    <div class="section-head">
+      <div class="eyebrow">Acte 5 · Mesurer</div>
+      <h2 class="title">Les indicateurs : objectifs et suivi</h2>
+    </div>
+    <div class="stat-strip" style="margin-bottom:1.4rem">
+      <div class="stat"><div class="n" data-count="17.3" data-suffix="%">0%</div><div class="l">engagement de la meilleure publication LinkedIn</div></div>
+      <div class="stat"><div class="n" data-count="4" data-suffix="">0</div><div class="l">Reels réels visés par mois sur Instagram</div></div>
+      <div class="stat"><div class="n" data-count="100" data-suffix="%">0%</div><div class="l">des bios doivent pointer vers le nouveau site</div></div>
+      <div class="stat"><div class="n" data-count="4" data-suffix="">0</div><div class="l">comptes du groupe à coordonner</div></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Point de départ</th><th>Objectif et échéance</th><th>Outil de suivi</th></tr></thead>
+        <tbody>
+          <tr><td>Publications des 3 pôles relayées sous 48 h</td><td>0 %</td><td>100 % dès le lancement du site</td><td>Suivi manuel des 4 pages LinkedIn</td></tr>
+          <tr><td>Reels publiés sur Instagram</td><td>0 (nouveau format)</td><td>4 par mois, sous 1 mois</td><td>Meta Business Suite</td></tr>
+          <tr><td>Bios pointant vers brydge-group.com</td><td>0 %</td><td>100 % dès la semaine 1</td><td>Vérification manuelle des 4 bios</td></tr>
+          <tr><td>Engagement LinkedIn · page Brydge Group</td><td>≈ 17,3 % (meilleure publication)</td><td>Maintenir au-dessus de 10 % sur les prochaines annonces</td><td>(Réactions + commentaires + partages) ÷ abonnés</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid cols-3" style="margin-top:1.2rem">
+      <div class="card"><h3 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">Quoi ?</h3><p>Le chiffre observé : la part des publications relayées sous 48 h sur la page Brydge Group.</p></div>
+      <div class="card"><h3 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">Pourquoi ?</h3><p>C'est ce qui manque le plus aujourd'hui : les 4 pages du groupe ne se relaient pas encore entre elles.</p></div>
+      <div class="card"><h3 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)">Et alors ?</h3><p>La décision : un calendrier éditorial commun, partagé entre les 3 pôles, dès le lancement du site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight reveal">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Acte 5 · Mesurer</div>
+      <h2 class="title">Ce que les retours m'ont appris</h2>
+      <p class="lede">Le vrai retour de ma tutrice sur l'audit (Acte 1), et la leçon que j'en retiens.</p>
+    </div>
+
+    <div class="grid cols-2" style="align-items:stretch;margin-top:.6rem">
+      <div class="media-frame" style="display:flex;align-items:center">
+        <img src="assets/feedback_1.png" alt="Retour de ma tutrice sur l'audit — partie 1" loading="lazy">
+      </div>
+      <div class="quote-card">
+        <div class="eyebrow">Leçon apprise</div>
+        <p>« Un bon diagnostic ne doit pas reposer sur mes deux meilleures publications : j'ai appris à montrer aussi l'engagement moyen, et à nuancer une affirmation comme « le seul » tant que je ne peux pas la prouver. »</p>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="align-items:stretch;margin-top:1.2rem">
+      <div class="media-frame" style="display:flex;align-items:center">
+        <img src="assets/feedback_2.png" alt="Retour de ma tutrice sur l'audit — partie 2" loading="lazy">
+      </div>
+      <div class="quote-card">
+        <div class="eyebrow">Leçon apprise</div>
+        <p>« J'ai appris à pousser le choix des canaux jusqu'au bout : justifier pourquoi je laisse de côté un canal où ma cible est pourtant déjà présente, et remplacer mes indicateurs d'effort par des indicateurs de résultat. »</p>
+      </div>
+    </div>
+
+    <div class="grid cols-2" style="align-items:stretch;margin-top:1.2rem">
+      <div class="media-frame" style="display:flex;align-items:center">
+        <img src="assets/feedback_3.png" alt="Retour de ma tutrice sur l'audit — partie 3" loading="lazy">
+      </div>
+      <div class="quote-card">
+        <div class="eyebrow">Leçon apprise</div>
+        <p>« La forme compte autant que le fond : un travail rigoureux peut perdre en lisibilité à cause d'une police trop petite. J'ai appris à vérifier aussi la mise en page, pas seulement le contenu. »</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:1.4rem">
+      <div class="eyebrow">Mon bilan</div>
+      <p style="color:#fff;font-size:1.05rem;font-weight:700;margin-top:.4rem">« J'ai appris à construire chaque livrable à partir de données réelles, puis à le corriger à partir de retours indépendants plutôt que de ma seule relecture. »</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="contact">
+  <div class="wrap band">
+    <div class="eyebrow on-dark">Épilogue</div>
+    <h2 class="title" style="color:#fff;font-size:clamp(2rem,5.4vw,3.6rem)">Merci ! Construisons votre prochaine campagne.</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>[ton.email@exemple.com]</p>
+        <p>[+xxx xx xx xx xx] · WhatsApp</p>
+        <p>LinkedIn : [lien de ton profil]</p>
+        <a class="btn btn-primary" href="mailto:ton.email@exemple.com">M'écrire un e-mail</a>
+      </div>
+      <div class="card" style="background:var(--navy-2);border-color:var(--navy-line)">
+        <div class="eyebrow on-dark">Mentions</div>
+        <p style="color:#C4CAE4;margin-top:.5rem">Brydge Group est une entreprise réelle (brydge-group.com). Données d'audit publiques et sourcées au 26/11/2026 (DataReportal Digital 2026 France, France compétences). Visuels et vidéo réalisés pour ce projet. Assistant IA : Claude (Anthropic), utilisé pour la recherche, la rédaction et la production assistée des visuels et de la vidéo — [précise l'usage exact attendu par ta tutrice].</p>
+      </div>
+    </div>
+    <div style="margin-top:2.2rem"><svg class="mark on-dark" width="48" height="28" viewBox="0 0 60 34" aria-hidden="true"><circle cx="20" cy="17" r="14.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="17" r="14.5" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Portfolio · Brady Musianana · Étude de cas Brydge Group</div>
+</footer>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<script>
+(function(){
+  var nav = document.getElementById('siteNav');
+  function onScroll(){ if(window.scrollY>8){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')} }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  var stats = document.querySelectorAll('.stat .n');
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    if(isNaN(target)){ return; }
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = 0, dur = 1100, t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min(1,(ts-t0)/dur);
+      var val = start + (target-start)*(1-Math.pow(1-p,3));
+      el.textContent = (target % 1 !== 0 ? val.toFixed(1) : Math.round(val)) + suffix;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateCount(en.target); io2.unobserve(en.target); }
+      });
+    }, {threshold:0.4});
+    stats.forEach(function(el){ io2.observe(el); });
+  } else {
+    stats.forEach(function(el){ el.textContent = el.getAttribute('data-count') + (el.getAttribute('data-suffix')||''); });
+  }
+})();
+</script>
