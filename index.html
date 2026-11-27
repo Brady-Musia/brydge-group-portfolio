@@ -39,15 +39,32 @@ h2.title{font-size:clamp(2rem,5vw,3.1rem);margin-top:.6rem;font-weight:800;lette
 .lede{color:var(--sub);max-width:60ch;margin-top:1rem;font-size:1.03rem}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.85rem 1.5rem;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.85rem 1.5rem;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s ease,background .25s ease}
 .btn-primary{background:var(--blue);color:#fff;box-shadow:0 14px 26px -12px rgba(47,92,255,.55)}
-.btn-primary:hover{background:var(--blue-deep)}
+.btn-primary:hover{background:var(--blue-deep);transform:translateY(-3px);box-shadow:0 18px 32px -12px rgba(23,57,196,.55)}
+.btn-primary:active{transform:translateY(-1px)}
 .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(16,19,28,.25)}
 .btn-sm{padding:.6rem 1.1rem;font-size:.82rem}
 
 /* reveal-on-scroll */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
 .reveal.visible{opacity:1;transform:none}
+
+/* staggered cascade for cards inside revealed sections */
+.reveal .grid>*,.reveal .stat-strip>*,.reveal .swot,.reveal .expert-row{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.3,1),transform .6s cubic-bezier(.2,.7,.3,1),box-shadow .3s ease}
+.reveal.visible .grid>*,.reveal.visible .stat-strip>*,.reveal.visible .swot,.reveal.visible .expert-row{opacity:1;transform:none}
+.reveal.visible .grid>*:nth-child(1),.reveal.visible .stat-strip>*:nth-child(1),.reveal.visible .expert-row:nth-child(1){transition-delay:.05s}
+.reveal.visible .grid>*:nth-child(2),.reveal.visible .stat-strip>*:nth-child(2),.reveal.visible .expert-row:nth-child(2){transition-delay:.12s}
+.reveal.visible .grid>*:nth-child(3),.reveal.visible .stat-strip>*:nth-child(3),.reveal.visible .expert-row:nth-child(3){transition-delay:.19s}
+.reveal.visible .grid>*:nth-child(4),.reveal.visible .stat-strip>*:nth-child(4),.reveal.visible .expert-row:nth-child(4){transition-delay:.26s}
+.reveal.visible .grid>*:nth-child(5),.reveal.visible .expert-row:nth-child(5){transition-delay:.33s}
+.reveal.visible .grid>*:nth-child(n+6){transition-delay:.4s}
+@media (prefers-reduced-motion:reduce){.reveal,.reveal .grid>*,.reveal .stat-strip>*,.reveal .swot,.reveal .expert-row{transition:none!important;opacity:1!important;transform:none!important}}
+
+/* idle animations */
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulseSoft{0%,100%{opacity:1}50%{opacity:.55}}
 
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(245,246,251,.0);border-bottom:1px solid transparent;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
@@ -57,8 +74,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav .wrap::-webkit-scrollbar{display:none}
 .nav .brand{font-family:var(--font-display);font-weight:800;font-size:1rem;white-space:nowrap;flex:0 0 auto;display:flex;align-items:center;gap:.5rem;letter-spacing:-.01em}
 .nav .links{display:flex;gap:1.2rem;flex-wrap:nowrap;margin-inline:auto}
-.nav a.navlink{font-size:.82rem;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap}
+.nav a.navlink{position:relative;font-size:.82rem;font-weight:700;color:var(--sub);text-decoration:none;white-space:nowrap;transition:color .25s ease}
+.nav a.navlink::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--blue);border-radius:2px;transition:right .3s cubic-bezier(.2,.7,.3,1)}
 .nav a.navlink:hover{color:var(--blue)}
+.nav a.navlink:hover::after{right:0}
 .nav .btn{flex:0 0 auto}
 
 /* logo mark */
@@ -79,10 +98,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero-visual{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:460px}
 .hero-visual::before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(ellipse at 58% 42%,rgba(47,92,255,.28),transparent 68%);z-index:0;pointer-events:none}
 .hero-portrait{position:relative;z-index:3;width:min(100%,780px);margin-bottom:0;line-height:0}
-.hero-portrait img{width:100%;display:block;filter:
+.hero-portrait img{width:100%;display:block;animation:floaty 6s ease-in-out infinite;filter:
     drop-shadow(0 0 3px rgba(255,255,255,.95))
     drop-shadow(0 0 16px rgba(255,255,255,.85))
     drop-shadow(0 0 34px rgba(255,255,255,.55))}
+@media (prefers-reduced-motion:reduce){.hero-portrait img{animation:none}}
 @media (max-width:900px){.hero-visual{min-height:0;padding-top:1.5rem}.hero-portrait{width:min(100%,520px)}}
 .shape{position:absolute;border-radius:50%}
 .shape-ring{width:clamp(220px,34vw,340px);height:clamp(220px,34vw,340px);top:4%;right:2%;z-index:1;color:var(--blue)}
@@ -115,8 +135,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .dark{background:var(--navy);color:#EEF0F8}
 .dark .eyebrow.on-dark{}
 .dark .sub-c{color:#A9B0CC}
-.expert-row{display:flex;align-items:center;gap:1rem;background:var(--navy-2);border:1px solid var(--navy-line);border-radius:14px;padding:1.05rem 1.2rem;margin-top:.8rem}
-.expert-row .ico{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.expert-row{display:flex;align-items:center;gap:1rem;background:var(--navy-2);border:1px solid var(--navy-line);border-radius:14px;padding:1.05rem 1.2rem;margin-top:.8rem;transition:transform .3s cubic-bezier(.2,.7,.3,1),background .3s ease,border-color .3s ease}
+.expert-row:hover{transform:translateX(6px);background:#1C2446;border-color:var(--blue)}
+.expert-row .ico{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.expert-row:hover .ico{transform:scale(1.12) rotate(-6deg)}
 .expert-row .txt{flex:1 1 auto;min-width:0}
 .expert-row .txt b{font-size:.96rem;font-weight:800}
 .expert-row .txt span{display:block;font-size:.8rem;color:#A9B0CC;margin-top:.15rem}
@@ -218,6 +240,10 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
 .copy-card h4{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
 .copy-card .script p{margin-top:.6rem;font-size:.95rem}
 .copy-card .script p:first-child{margin-top:.8rem}
+.aida-row{display:flex;gap:.7rem;align-items:flex-start;margin-top:.8rem}
+.aida-row:first-child{margin-top:.9rem}
+.aida-badge{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);margin-top:.05rem}
+.aida-row p{margin:0;font-size:.95rem}
 .hashtags{margin-top:.8rem;color:var(--sub);font-size:.85rem}
 
 .stat-strip{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
@@ -363,12 +389,7 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
       <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span class="txt"><b>CapCut</b><span>Montage de la vidéo Reel</span></span><span class="check">✓</span></div>
       <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span class="txt"><b>Méthode AIDA</b><span>Structure des deux légendes</span></span><span class="check">✓</span></div>
       <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></svg></span><span class="txt"><b>Règle des 3E</b><span>Protocole de réponse aux crises</span></span><span class="check">✓</span></div>
-      <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="17" y="3" width="4" height="17"/></svg></span><span class="txt"><b>Meta Business Suite</b><span>Publication et suivi des indicateurs</span></span><span class="check">✓</span></div>
       <div class="expert-row"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="txt"><b>Audit concurrentiel</b><span>SWOT et analyse de 4 comptes</span></span><span class="check">✓</span></div>
-    </div>
-    <div class="cta-banner">
-      <span>Voir le site réel né de cette étude de cas</span>
-      <a class="btn btn-sm" href="https://brydge-group.com" target="_blank" rel="noopener">brydge-group.com</a>
     </div>
   </div>
 </section>
@@ -402,7 +423,7 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
   </div>
 </section>
 
-<section class="band tight reveal">
+<section class="band tight reveal" style="background:linear-gradient(170deg,#E4ECFF 0%,#C9D8FF 60%,#B9CBFF 100%)">
   <div class="wrap">
     <div class="section-head">
       <div class="eyebrow">Acte 1 · Comprendre</div>
@@ -422,9 +443,9 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
         <p class="lede" style="padding:.9rem .9rem 1rem">Un canal absent est lui-même un constat : ni Sicare ni Brydge Group n'ont Instagram ou Facebook, et aucune entité n'a de TikTok.</p>
       </div>
       <div class="grid" style="gap:.9rem">
-        <div class="card"><h3>Cohérence visuelle</h3><p>Le logo (nœud à trois boucles) est identique d'une entité à l'autre, mais la signature textuelle ne l'est pas : au moins huit formulations différentes de la mission du groupe coexistent.</p></div>
+        <div class="card"><h3>Cohérence visuelle</h3><p>Le logo (nœud à trois boucles, fond marine) est identique d'une entité à l'autre, avec un vrai code couleur (violet Estudech, vert FactoryD, bleu clair Sicare, les trois réunies pour Brydge Group) — mais la signature textuelle ne l'est pas : au moins huit formulations différentes de la mission du groupe coexistent.</p></div>
         <div class="card"><h3>Qualité de l'engagement</h3><p>Meilleures publications : l'annonce du capital social de Brydge Group (82 interactions, ≈ 17,3 % des abonnés) et la certification d'un consultant Sicare (78 interactions, ≈ 9,1 %).</p></div>
-        <div class="card"><h3>Informations pratiques</h3><p>Aucune bio ne pointe encore vers le nouveau site ; les liens Estudech et FactoryD renvoient eux aussi vers des pages en construction.</p></div>
+        <div class="card"><h3>Informations pratiques</h3><p>Aucune bio ne pointe encore vers le nouveau site ; les liens Estudech et FactoryD renvoient eux aussi vers des pages en construction. Aucune adresse postale indiquée, hormis l'e-mail générique contact@brydge-group.com.</p></div>
       </div>
     </div>
   </div>
@@ -443,7 +464,7 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
         <li>2 516 abonnés LinkedIn cumulés, sans publicité.</li>
       </ul></div>
       <div class="card swot weak"><h3>Faiblesses</h3><ul>
-        <li>Groupe encore peu connu face à des écoles installées (Guardia : 15× plus d'abonnés qu'Estudech).</li>
+        <li>Groupe encore peu connu face à des écoles installées (Guardia : 10 975 abonnés LinkedIn, 15× plus qu'Estudech).</li>
         <li>4 pages LinkedIn qui ne se relaient pas entre elles.</li>
         <li>Petites équipes : impossible d'animer plus de 2 canaux sérieusement.</li>
       </ul></div>
@@ -470,8 +491,8 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
     </div>
     <div class="grid cols-2" style="align-items:start">
       <div class="card" style="padding:0;overflow:hidden">
-        <div style="aspect-ratio:3/4;overflow:hidden;background:var(--bg-2)">
-          <img src="assets/persona_lina.png" alt="Lina, 19 ans, persona principal" style="width:100%;height:100%;object-fit:cover;display:block">
+        <div style="aspect-ratio:1/1;overflow:hidden;background:var(--bg-2)">
+          <img src="assets/persona_lina.png" alt="Lina, 19 ans, persona principal" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block">
         </div>
         <div style="padding:1.2rem 1.3rem">
           <p><strong>Étudiante en réorientation</strong>, Bac général ou Bac+1, vit à Paris.</p>
@@ -480,16 +501,20 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
       </div>
       <div class="grid cols-2">
         <div class="card"><h3 style="font-size:.95rem">Motivations</h3><p>Un métier d'avenir (cyber, IA), financer ses études par l'alternance, un salaire correct à la sortie.</p></div>
-        <div class="card"><h3 style="font-size:.95rem">Freins</h3><p>Le coût, la crédibilité d'une école encore jeune, son niveau en informatique.</p></div>
+        <div class="card"><h3 style="font-size:.95rem">Freins</h3><p>Le coût, la crédibilité d'Estudech (école fondée en 2024), son niveau en informatique.</p></div>
         <div class="card" style="grid-column:1/-1"><h3 style="font-size:.95rem">Ce qui la convaincrait</h3><p>Des témoignages d'anciens étudiants, des débouchés concrets, la preuve de missions réelles via Sicare.</p></div>
       </div>
     </div>
+    <div class="callout" style="margin-top:1.1rem">
+      <div class="eyebrow">À ne pas négliger</div>
+      <p style="color:#C4CAE4;margin-top:.5rem">Les parents restent un influenceur à ne pas négliger : encore financièrement dépendante, Lina doit pouvoir leur montrer une preuve de sérieux (ex. titre RNCP) avant qu'ils valident son choix.</p>
+    </div>
     <div class="card" style="margin-top:1.1rem;padding:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:stretch">
-      <div style="flex:0 0 240px;min-height:260px;background:var(--blue);display:flex;align-items:flex-end;justify-content:center;padding-top:1rem">
-        <img src="assets/persona_karim.webp" alt="Karim, 41 ans, persona secondaire" style="width:100%;height:100%;object-fit:contain;display:block">
+      <div style="flex:0 0 240px;height:230px;background:#8FE3F7;overflow:hidden">
+        <img src="assets/persona_karim.webp" alt="Karim, 41 ans, persona secondaire" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block">
       </div>
       <div style="flex:1 1 260px;padding:1.5rem 1.6rem;display:flex;align-items:center">
-        <p class="lede" style="margin:0;max-width:none"><strong style="color:var(--ink)">Persona secondaire :</strong> Karim, 41 ans, dirigeant de PME — cherche un prestataire cyber réactif et sans jargon, consulte uniquement LinkedIn.</p>
+        <p class="lede" style="margin:0;max-width:none"><strong style="color:var(--ink)">Persona secondaire :</strong> Karim, 41 ans, dirigeant de PME à Lyon — cherche un prestataire cyber réactif et sans jargon, consulte uniquement LinkedIn.</p>
       </div>
     </div>
   </div>
@@ -504,8 +529,8 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
       <h2 class="title">Les canaux : un pilier, des relais</h2>
     </div>
     <div class="grid cols-4">
-      <div class="card"><span class="tag tag-pilier">Pilier</span><h3 style="margin-top:.5rem">LinkedIn</h3><p>Touche 71,2 % des Français de 18 ans et plus : le canal naturel pour valoriser l'expertise de Sicare et relier enfin les 4 pages entre elles.</p></div>
-      <div class="card"><span class="tag tag-relais">Relais</span><h3 style="margin-top:.5rem">Instagram</h3><p>Cohérent avec le persona étudiant : vie de l'école, témoignages, Reels pédagogiques pour remplacer les visuels existants.</p></div>
+      <div class="card"><span class="tag tag-pilier">Pilier</span><h3 style="margin-top:.5rem">LinkedIn</h3><p>Touche 71,2 % des Français de 18 ans et plus (38,0 M de membres) : le canal naturel pour valoriser l'expertise de Sicare et relier enfin les 4 pages entre elles.</p></div>
+      <div class="card"><span class="tag tag-relais">Relais</span><h3 style="margin-top:.5rem">Instagram</h3><p>Touche 49 % des 13 ans et plus (28,2 M d'utilisateurs), cohérent avec le persona étudiant : vie de l'école, témoignages, Reels pédagogiques pour remplacer les visuels IA actuels.</p></div>
       <div class="card"><span class="tag tag-conv">À écarter pour l'instant</span><h3 style="margin-top:.5rem">TikTok, Facebook, X</h3><p>La taille des équipes ne permet pas de les animer sérieusement en parallèle — déjà illustré par la chaîne YouTube abandonnée.</p></div>
       <div class="card"><span class="tag tag-non">Constat</span><h3 style="margin-top:.5rem">Syndrome de la pieuvre</h3><p>Mieux vaut 2 canaux tenus que 5 canaux dormants : c'est l'état actuel de FactoryD.</p></div>
     </div>
@@ -604,25 +629,26 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
     <div class="section-head">
       <div class="eyebrow">Acte 4 · Engager</div>
       <h2 class="title">Les contenus écrits : une légende AIDA</h2>
+      <p class="lede"><strong style="color:var(--ink)">A</strong>ttention · <strong style="color:var(--ink)">I</strong>ntérêt · <strong style="color:var(--ink)">D</strong>ésir · <strong style="color:var(--ink)">A</strong>ction — chaque légende suit cette structure, phrase par phrase.</p>
     </div>
     <div class="grid cols-2" style="align-items:start">
       <div class="copy-card">
         <h4>Légende Facebook / Instagram · visuel statique</h4>
         <div class="script">
-          <p>Et si vous n'aviez plus jamais à recommencer vos recherches à chaque étape de votre projet ?</p>
-          <p>Brydge Group est officiellement en ligne. Trois pôles, une seule ambition : Estudech pour apprendre, Sicare pour être accompagné, Factoryd pour innover.</p>
-          <p>Ce qui vous permet de trouver, au même endroit, la formation, l'accompagnement et l'innovation nécessaires à votre projet.</p>
-          <p style="font-weight:800;color:var(--blue)">👉 Découvrez dès aujourd'hui les trois pôles de Brydge Group sur brydge-group.com, pour donner enfin à votre projet le cadre qu'il mérite.</p>
+          <div class="aida-row"><span class="aida-badge">A</span><p>Et si vous n'aviez plus jamais à recommencer vos recherches à chaque étape de votre projet ?</p></div>
+          <div class="aida-row"><span class="aida-badge">I</span><p>Brydge Group est officiellement en ligne. Trois pôles, une seule ambition : Estudech pour apprendre, Sicare pour être accompagné, Factoryd pour innover.</p></div>
+          <div class="aida-row"><span class="aida-badge">D</span><p>Ce qui vous permet de trouver, au même endroit, la formation, l'accompagnement et l'innovation nécessaires à votre projet — sans jamais devoir chercher ailleurs ni multiplier les interlocuteurs.</p></div>
+          <div class="aida-row"><span class="aida-badge">A</span><p style="font-weight:800;color:var(--blue)">👉 Découvrez dès aujourd'hui les trois pôles de Brydge Group sur brydge-group.com, pour donner enfin à votre projet le cadre qu'il mérite.</p></div>
         </div>
         <div class="hashtags">#BrydgeGroup #Formation #Expertise #Innovation</div>
       </div>
       <div class="copy-card">
         <h4>Légende Reel · TikTok / Instagram Reels</h4>
         <div class="script">
-          <p>Le détail que personne ne vous dit : tout est déjà réuni.</p>
-          <p>Formation, expertise et innovation, au même endroit. Estudech. Sicare. Factoryd.</p>
-          <p>Ce qui vous permet d'avancer, du premier projet à sa réussite, sans jamais changer d'interlocuteur.</p>
-          <p style="font-weight:800;color:var(--blue)">👉 Rendez-vous dès maintenant sur brydge-group.com pour le découvrir.</p>
+          <div class="aida-row"><span class="aida-badge">A</span><p>Le détail que personne ne vous dit : tout est déjà réuni.</p></div>
+          <div class="aida-row"><span class="aida-badge">I</span><p>Formation, expertise et innovation, au même endroit. Estudech. Sicare. Factoryd.</p></div>
+          <div class="aida-row"><span class="aida-badge">D</span><p>Ce qui vous permet d'avancer, du premier projet à sa réussite, sans jamais changer d'interlocuteur.</p></div>
+          <div class="aida-row"><span class="aida-badge">A</span><p style="font-weight:800;color:var(--blue)">👉 Rendez-vous dès maintenant sur brydge-group.com pour le découvrir.</p></div>
         </div>
         <div class="hashtags">#BrydgeGroup #Innovation #ÀDécouvrir</div>
       </div>
@@ -641,21 +667,46 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
       <h2 class="title">Répondre à la communauté</h2>
     </div>
     <div class="grid cols-2" style="align-items:start">
-      <div>
-        <div class="eyebrow" style="color:var(--ink);background:var(--bg-2);font-weight:800;text-transform:none;letter-spacing:0;font-size:.85rem">FAQ express · réponses enregistrées</div>
-        <div class="card" style="margin-top:.8rem"><h3 style="font-size:.9rem">« C'est quoi Brydge Group exactement ? »</h3><p>« Brydge Group réunit trois pôles complémentaires sous un même nom : Estudech (formation), Sicare (expertise et accompagnement) et Factoryd (innovation). Tous les détails sont sur brydge-group.com ! »</p></div>
-        <div class="card" style="margin-top:.8rem"><h3 style="font-size:.9rem">« Comment vous contacter pour démarrer ? »</h3><p>« Avec plaisir ! Écrivez-nous en message privé avec votre besoin en quelques mots, nous revenons vers vous rapidement. »</p></div>
-      </div>
-      <div>
+      <div style="min-width:0">
         <div class="eyebrow" style="color:var(--ink);background:var(--bg-2);font-weight:800;text-transform:none;letter-spacing:0;font-size:.85rem">Commentaire négatif · la règle des 3E</div>
         <div class="card" style="margin-top:.8rem;font-style:italic;color:var(--sub)">« Je n'ai jamais eu de retour après ma demande de contact... »</div>
         <div class="threeE" style="margin-top:1rem">
           <span class="e">Empathie</span><p>Bonjour, merci de nous faire part de votre ressenti — ce n'est clairement pas l'expérience que nous souhaitons vous faire vivre.</p>
-          <span class="e">Explication</span><p>Votre message vient d'être transmis à l'équipe concernée : nos délais de réponse habituels sont de 24 h ouvrées, et nous vérifions dès maintenant ce qui a pu se passer.</p>
+          <span class="e">Explication</span><p>Votre message vient d'être transmis à l'équipe concernée : nos délais de réponse habituels sont de 24 h ouvrées, et nous vérifions dès maintenant ce qui a pu se passer de votre côté.</p>
           <span class="e">Échappatoire</span><p>Pouvez-vous nous écrire en message privé avec plus de détails ? Nous regarderons votre situation avec attention dès réception.</p>
         </div>
         <p class="lede" style="margin-top:.9rem"><strong style="color:var(--ink)">Bascule en MP :</strong> une seule réponse publique, courtoise et sans promesse de résultat, puis le litige se règle en privé.</p>
       </div>
+      <div style="min-width:0">
+        <div class="eyebrow" style="color:var(--ink);background:var(--bg-2);font-weight:800;text-transform:none;letter-spacing:0;font-size:.85rem">FAQ express · réponses enregistrées</div>
+        <div class="table-wrap" style="margin-top:.8rem">
+          <table>
+            <tbody>
+              <tr><td style="font-weight:700;white-space:nowrap">« C'est quoi Brydge Group ? »</td><td>« Brydge Group réunit trois pôles complémentaires sous un même nom : Estudech (formation), Sicare (expertise et accompagnement) et Factoryd (innovation). Tous les détails sont sur brydge-group.com ! »</td></tr>
+              <tr><td style="font-weight:700;white-space:nowrap">« Quelle différence entre vos 3 pôles ? »</td><td>« Estudech forme, Sicare accompagne et sécurise vos décisions, Factoryd construit vos projets d'innovation. Vous pouvez explorer chaque pôle sur le site, ou nous écrire en message privé pour être orienté. »</td></tr>
+              <tr><td style="font-weight:700;white-space:nowrap">« Réservé aux entreprises ? »</td><td>« Les trois pôles s'adressent aussi bien aux indépendants et étudiants qu'aux entreprises : chacun y trouve un accompagnement adapté à son besoin. »</td></tr>
+              <tr><td style="font-weight:700;white-space:nowrap">« Comment vous contacter pour démarrer ? »</td><td>« Avec plaisir ! Écrivez-nous en message privé avec votre besoin en quelques mots, nous revenons vers vous rapidement. »</td></tr>
+              <tr><td style="font-weight:700;white-space:nowrap">« Premier échange gratuit ? »</td><td>« Oui : un premier échange sert à cerner votre besoin et à vous orienter vers le bon pôle, sans engagement de votre part. »</td></tr>
+              <tr><td style="font-weight:700;white-space:nowrap">« Présentiel ou à distance ? »</td><td>« Les trois pôles interviennent aussi bien à distance qu'en présentiel, selon ce qui convient le mieux à votre projet. »</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:2rem">Scripts-types selon le cas</div>
+    <div class="table-wrap" style="margin-top:.8rem">
+      <table>
+        <thead><tr><th>Situation</th><th>Réponse publique recommandée</th></tr></thead>
+        <tbody>
+          <tr><td>Réclamation légitime (retard, insatisfaction exprimée poliment)</td><td>« Merci de votre message, et désolés pour ce délai. Nous comprenons votre frustration : écrivez-nous en message privé avec votre demande initiale, nous regardons cela avec attention dès réception. »</td></tr>
+          <tr><td>Commentaire agressif ou trolling, sans élément factuel</td><td>Aucune réponse publique — le commentaire est masqué en coulisses s'il est injurieux ou spammeur.</td></tr>
+          <tr><td>Demande d'information commerciale postée en public</td><td>« Merci pour votre intérêt ! Pour vous répondre précisément, écrivez-nous en message privé : nous revenons vers vous rapidement avec tous les détails. »</td></tr>
+          <tr><td>Avis négatif avec note basse, sans commentaire détaillé</td><td>« Merci d'avoir pris le temps de laisser un avis. Nous aimerions comprendre ce qui a motivé cette note : pouvez-vous nous écrire en message privé pour nous en dire plus ? »</td></tr>
+          <tr><td>Demande publique de remboursement ou de compensation</td><td>« Nous comprenons votre demande. Ce type de dossier se traite au cas par cas : écrivez-nous en message privé avec les éléments de votre situation, nous l'étudions avec l'équipe concernée. »</td></tr>
+          <tr><td>Commentaire négatif relayé par un tiers (article, influenceur)</td><td>« Merci de nous signaler ce retour. Nous prenons ce point au sérieux et souhaitons en comprendre l'origine précise : pouvez-vous nous écrire en message privé, ou nous mettre en contact avec la personne concernée ? »</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -744,10 +795,10 @@ footer{color:#9BA2BE;font-size:.78rem;padding-block:1.8rem}
     <h2 class="title" style="color:#fff;font-size:clamp(2rem,5.4vw,3.6rem)">Merci ! Construisons votre prochaine campagne.</h2>
     <div class="contact-grid">
       <div class="contact-info">
-        <p>[ton.email@exemple.com]</p>
-        <p>[+xxx xx xx xx xx] · WhatsApp</p>
-        <p>LinkedIn : [lien de ton profil]</p>
-        <a class="btn btn-primary" href="mailto:ton.email@exemple.com">M'écrire un e-mail</a>
+        <p>bradymusia@gmail.com</p>
+        <p>+243 893 313 132 · WhatsApp</p>
+        <p>LinkedIn : <a href="https://www.linkedin.com/in/brady-musia-932a86312" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">linkedin.com/in/brady-musia-932a86312</a></p>
+        <a class="btn btn-primary" href="mailto:bradymusia@gmail.com">M'écrire un e-mail</a>
       </div>
       <div class="card" style="background:var(--navy-2);border-color:var(--navy-line)">
         <div class="eyebrow on-dark">Mentions</div>
